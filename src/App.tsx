@@ -36,9 +36,17 @@ function SectionFallback({ className }: { className?: string }) {
 
 export default function App() {
   return (
-    <div className="min-h-svh bg-background px-5 py-8 sm:px-8 sm:py-12">
+    <div className="relative min-h-svh bg-background px-5 py-8 sm:px-8 sm:py-12">
+      <div
+        className="pointer-events-none absolute inset-0 hidden dark:block"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.1) 0px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 0px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+      />
       <motion.main
-        className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-14"
+        className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-14"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.45, ease: easing }}

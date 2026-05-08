@@ -6,7 +6,7 @@ import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 export default function ToolsSection() {
   return (
     <motion.article
-      className="space-y-3 border border-border p-4 sm:p-5"
+      className="space-y-3 border border-border bg-background p-4 sm:p-5"
       variants={fadeInUp}
       initial="hidden"
       whileInView="visible"
@@ -18,7 +18,7 @@ export default function ToolsSection() {
         {toolsData.items.map((tool, index) => (
           <motion.span
             key={tool}
-            className="border border-border px-3 py-1.5 text-xs tracking-wide uppercase"
+            className="border border-border bg-background px-3 py-1.5 text-xs tracking-wide uppercase"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}

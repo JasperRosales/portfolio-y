@@ -21,7 +21,7 @@ export default function WorksSection() {
         {worksData.items.map((work, index) => (
           <motion.article
             key={work.title}
-            className="space-y-3 border border-border p-4 sm:p-5"
+            className="space-y-3 border border-border bg-background p-4 sm:p-5"
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}

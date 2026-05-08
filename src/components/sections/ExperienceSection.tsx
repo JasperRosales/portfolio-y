@@ -18,7 +18,7 @@ export default function ExperienceSection() {
         {experienceData.items.map((experience, index) => (
           <motion.article
             key={experience.role}
-            className="grid gap-2 border border-border p-4 sm:grid-cols-[170px_1fr] sm:gap-5 sm:p-5"
+            className="grid gap-2 border border-border bg-background p-4 sm:grid-cols-[170px_1fr] sm:gap-5 sm:p-5"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}

@@ -6,7 +6,7 @@ import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 export default function ContactSection() {
   return (
     <motion.section
-      className="space-y-4 border border-border p-4 sm:space-y-6 sm:p-5"
+      className="space-y-4 border border-border bg-background p-4 sm:space-y-6 sm:p-5"
       variants={fadeInUp}
       initial="hidden"
       whileInView="visible"
@@ -22,7 +22,7 @@ export default function ContactSection() {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className="space-y-1 border border-border p-3 transition-colors hover:bg-muted/40"
+            className="space-y-1 border border-border bg-background p-3 transition-colors hover:bg-muted/40"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}

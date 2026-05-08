@@ -6,7 +6,7 @@ import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 export default function AboutSection() {
   return (
     <motion.article
-      className="space-y-3 border border-border p-4 sm:p-5"
+      className="space-y-3 border border-border bg-background p-4 sm:p-5"
       variants={fadeInUp}
       initial="hidden"
       whileInView="visible"

@@ -6,7 +6,7 @@ import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 export default function HeroSection() {
   return (
     <motion.section
-      className="grid gap-6 border border-border p-5 sm:p-8 lg:grid-cols-[1fr_280px]"
+      className="grid gap-6 border border-border bg-background p-5 sm:p-8 lg:grid-cols-[1fr_280px]"
       variants={fadeInUp}
       initial="hidden"
       whileInView="visible"
