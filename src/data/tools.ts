@@ -1,4 +1,4 @@
 export const toolsData = {
   title: "Tools",
-  items: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "After Effects", "Canva"],
+  items: ["Figma", "Photopea", "Shotcut", "Capcut", "Figma Make", "Gemini", "Color Hunter", "Canva", "HTML", "CSS", "JavaScript", "Shadcn"],
 }

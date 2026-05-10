@@ -1,9 +1,31 @@
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
 
 import { worksData } from "@/data/works"
 import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 
 export default function WorksSection() {
+  const [fullscreenWork, setFullscreenWork] = useState<(typeof worksData.items)[number] | null>(null)
+
+  useEffect(() => {
+    if (!fullscreenWork) return
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setFullscreenWork(null)
+      }
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", handleEscape)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", handleEscape)
+    }
+  }, [fullscreenWork])
+
   return (
     <motion.section
       className="space-y-4 sm:space-y-6"
@@ -28,14 +50,21 @@ export default function WorksSection() {
             transition={{ duration: 0.4, ease: easing, delay: index * 0.06 }}
           >
             <div className="overflow-hidden border border-border">
-              <motion.img
-                src={work.imageUrl}
-                alt={work.title}
-                className="h-44 w-full object-cover sm:h-52"
-                loading="lazy"
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.3, ease: easing }}
-              />
+              <button
+                type="button"
+                className="block w-full cursor-zoom-in"
+                onClick={() => setFullscreenWork(work)}
+                aria-label={`View ${work.title} in fullscreen`}
+              >
+                <motion.img
+                  src={work.imageUrl}
+                  alt={work.title}
+                  className="h-44 w-full object-cover sm:h-52"
+                  loading="lazy"
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.3, ease: easing }}
+                />
+              </button>
             </div>
             <div className="space-y-2">
               <h3 className="text-base font-medium sm:text-lg">{work.title}</h3>
@@ -44,6 +73,40 @@ export default function WorksSection() {
           </motion.article>
         ))}
       </div>
+
+      <AnimatePresence>
+        {fullscreenWork ? (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setFullscreenWork(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${fullscreenWork.title} fullscreen image`}
+          >
+            <button
+              type="button"
+              onClick={() => setFullscreenWork(null)}
+              className="absolute top-4 right-4 border border-white/40 px-3 py-1 text-sm font-medium text-white hover:bg-white/10"
+              aria-label="Close fullscreen image"
+            >
+              Close
+            </button>
+            <motion.img
+              src={fullscreenWork.imageUrl}
+              alt={fullscreenWork.title}
+              className="max-h-[90vh] max-w-full object-contain"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.2, ease: easing }}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </motion.section>
   )
 }
