@@ -23,18 +23,18 @@ export const experienceData = {
         "Led technical operations and supported the development of 20+ digital and publication materials, improving workflow efficiency and ensuring smooth execution of organizational events.",
     },
     {
-      role: "Co-Lead Technical",
-      company: "31st Founding Anniversary of BatStateU TNEU Balayan",
-      period: "Feb 2025",
-      details:
-        "Provided technical guidance in multimedia production and collaborated with multiple units to deliver effective technical and visual solutions for event success.",
-    },
-    {
       role: "Lead Technical",
       company: "32nd Founding Anniversary of BatStateU TNEU Balayan",
       period: "May 2026",
       details:
         "Managed technical and creative support for large-scale university events, ensuring consistent visual standards and efficient project execution.",
+    },
+    {
+      role: "Co-Lead Technical",
+      company: "31st Founding Anniversary of BatStateU TNEU Balayan",
+      period: "Feb 2025",
+      details:
+        "Provided technical guidance in multimedia production and collaborated with multiple units to deliver effective technical and visual solutions for event success.",
     },
   ],
 }
