@@ -2,10 +2,17 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 
 import { worksData } from "@/data/works"
+import { Button } from "@/components/ui/button"
 import { easing, fadeInUp, viewportSettings } from "@/lib/motion"
 
 export default function WorksSection() {
+  const categories = ["All", ...worksData.categories]
+  const [activeCategory, setActiveCategory] = useState("All")
   const [fullscreenWork, setFullscreenWork] = useState<(typeof worksData.items)[number] | null>(null)
+  const filteredWorks =
+    activeCategory === "All"
+      ? worksData.items
+      : worksData.items.filter((work) => work.category === activeCategory)
 
   useEffect(() => {
     if (!fullscreenWork) return
@@ -39,8 +46,27 @@ export default function WorksSection() {
         <h2 className="text-xl font-medium sm:text-2xl">{worksData.title}</h2>
         <span className="text-xs text-muted-foreground uppercase">{worksData.subtitle}</span>
       </div>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter works by category">
+        {categories.map((category) => {
+          const isActive = activeCategory === category
+
+          return (
+            <Button
+              key={category}
+              type="button"
+              size="xs"
+              variant={isActive ? "secondary" : "outline"}
+              aria-pressed={isActive}
+              onClick={() => setActiveCategory(category)}
+              className="uppercase tracking-[0.14em]"
+            >
+              {category}
+            </Button>
+          )
+        })}
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        {worksData.items.map((work, index) => (
+        {filteredWorks.map((work, index) => (
           <motion.article
             key={work.title}
             className="space-y-3 border border-border bg-background p-4 sm:p-5"
@@ -69,6 +95,18 @@ export default function WorksSection() {
             <div className="space-y-2">
               <h3 className="text-base font-medium sm:text-lg">{work.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{work.summary}</p>
+              {work.link ? (
+                <Button
+                  asChild
+                  size="xs"
+                  variant="outline"
+                  className="uppercase tracking-[0.14em]"
+                >
+                  <a href={work.link} target="_blank" rel="noreferrer">
+                    Visit website
+                  </a>
+                </Button>
+              ) : null}
             </div>
           </motion.article>
         ))}

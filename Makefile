@@ -5,6 +5,7 @@ init:
 	@echo "Pulling latest changes from main branch..."
 	@echo "Installing dependencies..."
 	@npm install
+	@npm audit fix
 	@echo "Project initialized successfully."
 
 push:
